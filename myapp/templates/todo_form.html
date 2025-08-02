@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<h1 class="text-center my-4">{% if todo %} Update Todo {% else %} Create Todo {% endif %}</h1>
+<div class="text-center mb-3">
+    <a href="{% url 'Todolist' %}" class="btn btn-success"> &larr; List</a>
+</div>
+
+<div class="d-flex justify-content-center">
+    <form method="POST" class="border p-4 rounded shadow" style="min-width: 300px;">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="title" class="form-control"
+                value="{% if todo %}{{ todo.title }}{% endif %}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" name="description" class="form-control"
+                value="{% if todo %}{{ todo.description }}{% endif %}" required>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" name="completed" class="form-check-input"
+                {% if todo and todo.completed %}checked{% endif %}>
+            <label class="form-check-label" for="completed">Completed</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            {% if todo %} Update Todo {% else %} Create {% endif %}
+        </button>
+    </form>
+</div>
+
+
+{% endblock %}

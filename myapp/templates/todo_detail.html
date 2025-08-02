@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0 text-center">Todo Detail</h5>
+        </div>
+        <div class="card-body text-center">
+          <p><strong>Title:</strong> {{ todo.title }}</p>
+          <p><strong>Description:</strong> {{ todo.description }}</p>
+          
+          <p><strong>Completed:</strong>
+            {% if todo.completed %}
+              <span class="text-success">YES</span>
+            {% else %}
+              <span class="text-danger">NO</span>
+            {% endif %}
+          </p>
+
+          <p><strong>Created at:</strong> {{ todo.created_at }}</p>
+          <p><strong>Updated at:</strong> {{ todo.updated_at }}</p>
+        </div>
+        <div class="card-footer text-center">
+          <a href="{% url 'Todolist' %}" class="btn btn-secondary ">← Back to List</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
